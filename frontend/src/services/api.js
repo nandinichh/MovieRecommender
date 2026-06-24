@@ -53,6 +53,7 @@ export const recommendationsAPI = {
   get: (limit = 10, explain = false) =>
     api.get('/recommendations', { params: { limit, explain: explain.toString() } }),
   stats: () => api.get('/recommendations/stats'),
+  forYou: () => api.get('/recommendations/for-you'),
 };
 
 export const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p';

@@ -14,8 +14,6 @@ export default function MovieDetail() {
   const [review, setReview] = useState('');
   const [ratingLoading, setRatingLoading] = useState(false);
   const [inWatchlist, setInWatchlist] = useState(false);
-  const [insight, setInsight] = useState('');
-  const [insightLoading, setInsightLoading] = useState(false);
 
   useEffect(() => {
     setLoading(true);
@@ -66,18 +64,6 @@ export default function MovieDetail() {
       setInWatchlist(!inWatchlist);
     } catch (err) {
       console.error(err);
-    }
-  };
-
-  const fetchInsight = async () => {
-    setInsightLoading(true);
-    try {
-      const res = await moviesAPI.insight(tmdbId);
-      setInsight(res.data.insight);
-    } catch {
-      setInsight('Failed to generate insight.');
-    } finally {
-      setInsightLoading(false);
     }
   };
 
@@ -134,21 +120,7 @@ export default function MovieDetail() {
               <button className="btn btn-secondary" onClick={handleWatchlist}>
                 {inWatchlist ? '✓ In Watchlist' : '+ Watchlist'}
               </button>
-              <button
-                className="btn btn-ghost"
-                onClick={fetchInsight}
-                disabled={insightLoading}
-              >
-                {insightLoading ? '⏳' : '✨ AI Insight'}
-              </button>
             </div>
-
-            {insight && (
-              <div style={styles.insightBox}>
-                <span style={styles.insightTag}>AI Insight</span>
-                <p style={styles.insightText}>{insight}</p>
-              </div>
-            )}
 
             <div style={styles.ratingSection}>
               <h3 style={styles.ratingSectionTitle}>Your Rating</h3>
@@ -278,27 +250,6 @@ const styles = {
     gap: '0.75rem',
     marginBottom: '1.25rem',
     flexWrap: 'wrap',
-  },
-  insightBox: {
-    background: 'rgba(108, 99, 255, 0.08)',
-    border: '1px solid rgba(108, 99, 255, 0.25)',
-    borderRadius: 'var(--radius-sm)',
-    padding: '1rem',
-    marginBottom: '1.25rem',
-  },
-  insightTag: {
-    fontSize: '0.7rem',
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: '0.08em',
-    color: 'var(--accent-secondary)',
-    display: 'block',
-    marginBottom: '0.4rem',
-  },
-  insightText: {
-    color: 'var(--text-primary)',
-    fontSize: '0.9rem',
-    lineHeight: 1.6,
   },
   ratingSection: {
     background: 'var(--bg-card)',

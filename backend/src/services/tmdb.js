@@ -6,10 +6,10 @@ const tmdbClient = axios.create({
   timeout: 10000,
 });
 
-async function searchMovies(query, page = 1) {
-  const response = await tmdbClient.get('/search/movie', {
-    params: { query, page, include_adult: false },
-  });
+async function searchMovies(query, page = 1, year = null) {
+  const params = { query, page, include_adult: false };
+  if (year) params.year = year;
+  const response = await tmdbClient.get('/search/movie', { params });
   return response.data;
 }
 
