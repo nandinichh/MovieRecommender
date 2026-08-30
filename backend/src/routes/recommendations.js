@@ -40,6 +40,9 @@ router.get('/stats', authenticateToken, async (req, res) => {
 
 // GET /api/recommendations/for-you
 router.get('/for-you', authenticateToken, async (req, res) => {
+  if (!process.env.GROQ_API_KEY) {
+    return res.status(503).json({ error: 'AI recommendations not available: GROQ_API_KEY not configured' });
+  }
   try {
     const ratingsResult = await pool.query(
       `SELECT m.title, m.genres, m.release_date, r.rating
